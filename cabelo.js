@@ -135,8 +135,8 @@ void main(){
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, 96, P.n, 0, gl.RGBA, gl.FLOAT, P.data);
     for (const p of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, p, gl.NEAREST);
-    U("cr", rgb("#1d0a06")); U("ct", rgb("#97502a")); U("glow", rgb("#c87a40")); U("dist", 6);
-    return { render(s) {
+    const cor = claro => { U("cr", rgb(claro ? "#a5653a" : "#1d0a06")); U("ct", rgb(claro ? "#f6d2ac" : "#97502a")); U("glow", rgb(claro ? "#ffe2c0" : "#c87a40")); }; cor(false); U("dist", 6);
+    return { cor, render(s) {
       const a = e.size(), zoom = 2.6, c = canvas.getBoundingClientRect(), r = molde.getBoundingClientRect(), k = r.height / c.height * 12 / zoom;
       const sx = (r.left + r.width / 2 - c.left) / c.width * 2 - 1, sy = 1 - (r.top + r.height / 2 - c.top) / c.height * 2;
       U("zoom", zoom); U("sx", k); U("sy", k); U("shift", [sx, sy]); U("time", s.time); U("comb", s.comb); U("loose", s.loose); U("rot", [s.mx * .2, -s.my * .12]);

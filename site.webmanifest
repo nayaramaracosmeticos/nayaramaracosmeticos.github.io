@@ -1,0 +1,34 @@
+{
+ "name": "Nayara Mara Cosméticos",
+ "short_name": "Nayara Mara",
+ "start_url": "./",
+ "display": "browser",
+ "background_color": "#cfcfd1",
+ "theme_color": "#cfcfd1",
+ "icons": [
+  {
+   "src": "icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
