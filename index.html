@@ -179,6 +179,10 @@ button{cursor:pointer}
 #lista .row .mais{background:#fff}#lista .row .mais.on,#lista .row .mais:hover{background:var(--dark)}
 
 /* contato */
+#equipe{padding:clamp(48px,7vw,96px) var(--g);background:#f3d9ce;color:var(--dark)}
+#equipe ul{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,300px));gap:clamp(12px,3vw,40px)}
+#equipe img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:clamp(18px,2.4vw,32px)}
+#equipe b{display:block;margin-top:12px;font-weight:600;font-size:clamp(16px,1.6vw,21px);line-height:1.25}
 #contato{position:relative;background:#1d0c08;color:#fff;overflow:clip;display:grid;align-items:end;min-height:min(92svh,860px)}
 #contato>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 18%}
 #contato::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1d0c08e8,#1d0c0899 45%,#1d0c0800 78%),linear-gradient(0deg,#1d0c08cc,#1d0c0800 60%)}
@@ -275,6 +279,11 @@ button{cursor:pointer}
   <div id="lista"></div>
 </section>
 
+<section id="equipe">
+  <h2>Nossa equipe</h2>
+  <ul><li><img src="img/priscila-alcantara.webp?v=9" alt="Foto de Priscila Alcântara" width="480" height="480" loading="lazy"><b>Priscila Alcântara</b></li><li><img src="img/ana-paula.webp?v=9" alt="Foto de Ana Paula" width="480" height="480" loading="lazy"><b>Ana Paula</b></li><li><img src="img/cleusa.webp?v=9" alt="Foto de Cleusa" width="480" height="480" loading="lazy"><b>Cleusa</b></li></ul>
+</section>
+
 <section id="contato">
   <img src="img/final.webp" alt="">
   <div>
@@ -299,8 +308,8 @@ button{cursor:pointer}
 <dialog id="quem" aria-labelledby="quemt"><button class="x" data-fecha="1" aria-label="Fechar">×</button><h3 id="quemt">Com quem você quer falar?</h3><p>Seu pedido já vai escrito na mensagem.</p><div id="vendedoras"></div></dialog>
 <dialog id="zoom" aria-label="Detalhes do produto"></dialog>
 
-<script src="dados.js?v=8"></script>
-<script src="maison.js?v=8"></script>
+<script src="dados.js?v=9"></script>
+<script src="maison.js?v=9"></script>
 <script src="cabelo.js"></script>
 <script>
 {
@@ -331,7 +340,7 @@ for (const k in pedido) if (!ITEMS[k]) delete pedido[k];
 const preco = i => `<b><small>salão</small>${brl(i.salao)}<small>${i.cliente ? `cliente final <span>${brl(i.cliente)}</span>` : "uso <span>profissional</span>"}</small></b>`;
 const foto = (i, tag = "span", attr = "") => {
   const n = CELULAS[i.linha.id], vazia = i.cel[0] === "-", num = vazia && i.cel.slice(1);
-  return `<${tag} class="foto${vazia && !num ? " vazia" : ""}" ${attr} ${vazia ? "" : `style="background-image:url(frascos/${i.linha.id}.webp?v=8);background-size:${n * 100}% 100%;background-position:${n > 1 ? i.cel / (n - 1) * 100 : 0}% 0"`}>${num || (vazia ? "sem foto" : "")}</${tag}>`;
+  return `<${tag} class="foto${vazia && !num ? " vazia" : ""}" ${attr} ${vazia ? "" : `style="background-image:url(frascos/${i.linha.id}.webp?v=9);background-size:${n * 100}% 100%;background-position:${n > 1 ? i.cel / (n - 1) * 100 : 0}% 0"`}>${num || (vazia ? "sem foto" : "")}</${tag}>`;
 };
 const rows = l => Object.entries(l.items).map(([g, a]) => `<div class="grp">${g}</div>` + a.map(i =>
   `<div class="row" data-n="${i.nome.toLowerCase()}" data-k="${i.key}">${foto(i, "button", `data-zoom="${i.key}" aria-label="Ver ${i.nome} de perto"`)}<div><span class="tipo">${i.curto}</span>${i.tam ? `<span class="tam">${i.tam.replace(" ", "\u00a0")}</span>` : ""}${i.uso ? `<span class="uso">${i.uso}</span>` : ""}${i.nota ? `<small>foto: ${i.nota}</small>` : ""}</div>${preco(i)}<button data-add="${i.key}" class="mais${pedido[i.key] ? " on" : ""}" aria-label="Adicionar ${i.nome} ao pedido">${pedido[i.key] || "+"}</button></div>`).join("")).join("");
@@ -345,7 +354,7 @@ $("#zoom").addEventListener("click", e => { if (e.target.id === "zoom") e.target
 /* tabela e pedido */
 function tabela() {
   const open = new Set($$("#lista details[open]").map(d => d.dataset.id));
-  $("#lista").innerHTML = LINES.map((l, i) => `${l.marca !== LINES[i - 1]?.marca ? `<h3 data-m="${l.marca}">${l.marca}</h3>` : ""}<details data-m="${l.marca}" data-id="${l.id}" ${open.has(l.id) ? "open" : ""}><summary><img src="img/${l.id}.webp?v=8" alt="" loading="lazy">${l.name}</summary><div class="corpo">${rows(l)}</div></details>`).join("");
+  $("#lista").innerHTML = LINES.map((l, i) => `${l.marca !== LINES[i - 1]?.marca ? `<h3 data-m="${l.marca}">${l.marca}</h3>` : ""}<details data-m="${l.marca}" data-id="${l.id}" ${open.has(l.id) ? "open" : ""}><summary><img src="img/${l.id}.webp?v=9" alt="" loading="lazy">${l.name}</summary><div class="corpo">${rows(l)}</div></details>`).join("");
   if (cur) $("#precos").innerHTML = rows(cur);
   buscar();
 }
@@ -403,13 +412,13 @@ function pick(l, first) {
   $$("#vitrine button").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === l.id));
   $("#info").innerHTML = `<div><span class="selo">${l.marca}</span>${l.nova ? '<span class="nova">Lançamento</span>' : ""}<h3>${l.name}</h3></div><p class="act">${l.act}</p><p>${l.does}</p><p><span class="who">${l.who}</span></p>`;
   $("#de").textContent = l.from; $("#para").textContent = l.to; $("#precos").innerHTML = rows(l); $(".price").scrollTop = 0;
-  const p = $("#prod"); p.firstElementChild.src = `img/${l.id}.webp?v=8`; p.firstElementChild.alt = "Produtos da linha " + l.name;
+  const p = $("#prod"); p.firstElementChild.src = `img/${l.id}.webp?v=9`; p.firstElementChild.alt = "Produtos da linha " + l.name;
   p.classList.remove("in"); void p.offsetWidth; p.classList.add("in");
   if (!first) play(true);
 }
 const shelf = $("#vitrine"); let need = "Todos", marca = "", hov;
 const daMarca = l => !marca || l.marca === marca, ok = l => daMarca(l) && (need === "Todos" || l.need.includes(need));
-shelf.innerHTML = LINES.map(l => `<button data-id="${l.id}" aria-pressed="false"><img src="img/${l.id}.webp?v=8" alt="" loading="lazy"><span>${l.name}</span></button>`).join("");
+shelf.innerHTML = LINES.map(l => `<button data-id="${l.id}" aria-pressed="false"><img src="img/${l.id}.webp?v=9" alt="" loading="lazy"><span>${l.name}</span></button>`).join("");
 function filtrar() {
   const tem = NEEDS.filter(n => n === "Todos" || LINES.some(l => daMarca(l) && l.need.includes(n))); if (!tem.includes(need)) need = "Todos";
   $("#filtros").innerHTML = tem.map(n => `<button aria-pressed="${n === need}">${n}</button>`).join("");
