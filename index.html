@@ -187,6 +187,7 @@ button{cursor:pointer}
 #contato{background:#1d0c08;color:#fff}
 #contato>div{padding:clamp(48px,7vw,96px) var(--g) clamp(110px,9vw,130px)}
 #contato p{margin:16px 0 26px;font-size:19px;max-width:28em}
+#contato h3{margin:30px 0 14px;font-size:24px}
 #contato .bts{display:flex;gap:12px;flex-wrap:wrap}
 #contato .btn{background:#fff;color:var(--dark)}#contato .btn.line{background:#ffffff1c;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
 #contato small{display:block;margin-top:34px;font-size:14px;max-width:52em;line-height:1.45}
@@ -286,11 +287,16 @@ button{cursor:pointer}
     <p>Escolha com quem falar no WhatsApp para tirar dúvidas, pedir indicação para o seu cabelo ou mandar o pedido.</p>
     <div class="bts">
       <a class="btn" href="https://wa.me/5531998288611" target="_blank" rel="noopener"><img src="img/nayara.webp?v=12" alt="">Nayara (31) 99828-8611</a>
-      <a class="btn" href="https://wa.me/5531989138406" target="_blank" rel="noopener"><img src="img/priscila-alcantara.webp?v=12" alt="">Priscila Raquel (31) 98913-8406</a>
-      <a class="btn" href="https://wa.me/5531998179928" target="_blank" rel="noopener">Júlia (31) 99817-9928</a>
+      <a class="btn" href="https://wa.me/5531988938207" target="_blank" rel="noopener"><img src="img/priscila-alcantara.webp?v=12" alt="">Priscila Raquel (31) 98893-8207</a>
       <a class="btn" href="https://wa.me/5531999581796" target="_blank" rel="noopener"><img src="img/cleusa.webp?v=12" alt="">Cleusa (31) 99958-1796</a>
       <a class="btn" href="https://wa.me/5531993000762" target="_blank" rel="noopener"><img src="img/ana-paula.webp?v=12" alt="">Ana Paula (31) 99300-0762</a>
-      <a class="btn line" href="https://www.instagram.com/nayara_mara_cosmeticos" target="_blank" rel="noopener">@nayara_mara_cosmeticos</a>
+    </div>
+    <h3>Instagram</h3>
+    <div class="bts">
+      <a class="btn line" href="https://www.instagram.com/nayara_mara_cosmeticos" target="_blank" rel="noopener" aria-label="Instagram de Nayara">@nayara_mara_cosmeticos</a>
+      <a class="btn line" href="https://www.instagram.com/priscila.mirramaison" target="_blank" rel="noopener" aria-label="Instagram de Priscila Raquel">@priscila.mirramaison</a>
+      <a class="btn line" href="https://www.instagram.com/cleusa_paula_mirracosmeticos" target="_blank" rel="noopener" aria-label="Instagram de Cleusa">@cleusa_paula_mirracosmeticos</a>
+      <a class="btn line" href="https://www.instagram.com/ana.haircosmetics" target="_blank" rel="noopener" aria-label="Instagram de Ana Paula">@ana.haircosmetics</a>
     </div>
     <small>Preços sugeridos, sujeitos a confirmação. A mecha 3D é uma simulação ilustrativa: o resultado varia de cabelo para cabelo.</small>
   </div>
@@ -368,7 +374,7 @@ function buscar() {
   buscando = q.length > 0; $("#nada").hidden = n > 0;
 }
 $("#busca").addEventListener("input", buscar);
-const VENDEDORAS = [["Nayara", "5531998288611", "(31) 99828-8611", "img/nayara.webp?v=12"], ["Priscila Raquel", "5531989138406", "(31) 98913-8406", "img/priscila-alcantara.webp?v=12"], ["Júlia", "5531998179928", "(31) 99817-9928"], ["Cleusa", "5531999581796", "(31) 99958-1796", "img/cleusa.webp?v=12"], ["Ana Paula", "5531993000762", "(31) 99300-0762", "img/ana-paula.webp?v=12"]];
+const VENDEDORAS = [["Nayara", "5531998288611", "(31) 99828-8611", "img/nayara.webp?v=12"], ["Priscila Raquel", "5531988938207", "(31) 98893-8207", "img/priscila-alcantara.webp?v=12"], ["Cleusa", "5531999581796", "(31) 99958-1796", "img/cleusa.webp?v=12"], ["Ana Paula", "5531993000762", "(31) 99300-0762", "img/ana-paula.webp?v=12"]];
 $("#enviar").onclick = () => $("#quem").showModal();
 $("#quem").addEventListener("click", e => { if (e.target.id === "quem" || e.target.closest("a")) $("#quem").close(); });
 function bolsa() {
