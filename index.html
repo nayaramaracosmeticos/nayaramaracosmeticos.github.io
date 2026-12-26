@@ -184,11 +184,8 @@ button{cursor:pointer}
 @media(max-width:680px){#equipe ul{grid-template-columns:1fr 1fr}}
 #equipe img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:clamp(18px,2.4vw,32px)}
 #equipe b{display:block;margin-top:12px;font-weight:600;font-size:clamp(16px,1.6vw,21px);line-height:1.25}
-#contato{position:relative;background:#1d0c08;color:#fff;overflow:clip;display:grid;align-items:end;min-height:min(92svh,860px)}
-#contato>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 18%}
-#contato::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1d0c08e8,#1d0c0899 45%,#1d0c0800 78%),linear-gradient(0deg,#1d0c08cc,#1d0c0800 60%)}
-#contato>div{position:relative;z-index:1;padding:clamp(40px,7vw,100px) var(--g) clamp(90px,8vw,110px)}
-#contato .nm{width:min(230px,56vw);margin-bottom:34px}
+#contato{background:#1d0c08;color:#fff}
+#contato>div{padding:clamp(48px,7vw,96px) var(--g) clamp(110px,9vw,130px)}
 #contato p{margin:16px 0 26px;font-size:19px;max-width:28em}
 #contato .bts{display:flex;gap:12px;flex-wrap:wrap}
 #contato .btn{background:#fff;color:var(--dark)}#contato .btn.line{background:#ffffff1c;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
@@ -217,8 +214,6 @@ button{cursor:pointer}
  .shelf button{width:128px}.shelf img{height:86px}
  #fotos{grid-template-columns:minmax(0,1fr)}#lista{columns:1}
  .colagem{height:440px}
- #contato::after{background:linear-gradient(0deg,#1d0c08 51%,#1d0c0810 80%)}
- #contato>img{height:auto;aspect-ratio:1;object-position:50% 0}#contato>div{padding-top:76vw}#contato .nm{width:150px;margin-bottom:22px}
 }
 @media(prefers-reduced-motion:reduce){html:not(.anima) *,html:not(.anima) *::before,html:not(.anima) *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -286,9 +281,7 @@ button{cursor:pointer}
 </section>
 
 <section id="contato">
-  <img src="img/final.webp" alt="">
   <div>
-    <img class="nm" src="img/logo-claro.webp" alt="Nayara Mara Cosméticos Professional">
     <h2>Fale com a Nayara e equipe</h2>
     <p>Escolha com quem falar no WhatsApp para tirar dúvidas, pedir indicação para o seu cabelo ou mandar o pedido.</p>
     <div class="bts">
