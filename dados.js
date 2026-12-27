@@ -228,11 +228,13 @@ const LINES = [
 
   { id: "ms", name: "Ms Curls", need: ["Cachos"], bg: "#e2b6a6", ink: "#8a3a26",
     act: "Cachos definidos", who: "Curvaturas 2, 3 e 4 (ABC)",
-    does: "Limpeza suave low poo e definição para cada curvatura, com óleo de argan e óleo de rícino. O Day After umidifica e modela no dia seguinte.",
+    does: "Limpeza suave low poo e definição para cada curvatura, com óleo de argan e óleo de rícino. A máscara nutre, o Curl Mousse fixa sem pesar e o Curl Oil dá brilho. O Day After umidifica e modela no dia seguinte.",
     from: "Sem forma", to: "Definido, mola por mola",
     a: h(1.0, .08, 5, 1.5, .08, .85, 1, .08, "#4b2c1c", "#96643e"), b: h(.04, .15, 7, 1.25, .9, .92, 1, 1, "#3a1b0d", "#b0602c"),
     items: { "Low poo": ["Shampoo Ms Curls 500 ml|90|125", "Condicionador Ms Curls 500 ml|90|125"],
-      "Definição": ["Leave-in Ms Curls tipo 2 ABC 500 ml|105|150", "Leave-in Ms Curls tipo 3 ABC 500 ml|105|150", "Leave-in Ms Curls tipo 4 ABC 500 ml|105|150", "Geleia modeladora Ms Curls 500 ml|100|150", "Day After Ms Curls 500 ml|85|130"] } },
+      "Tratamento": ["Máscara Ms Curls 280 g|75|120"],
+      "Definição": ["Leave-in Ms Curls tipo 2 ABC 500 ml|105|150", "Leave-in Ms Curls tipo 3 ABC 500 ml|105|150", "Leave-in Ms Curls tipo 4 ABC 500 ml|105|150", "Geleia modeladora Ms Curls 500 ml|100|150", "Day After Ms Curls 500 ml|85|130", "Curl Mousse Ms Curls 200 ml|80|130", "Curl Oil Ms Curls 30 ml|49|79"],
+      "Minis": ["Mini Shampoo Ms Curls 60 ml|20|30", "Mini Condicionador Ms Curls 60 ml|20|30", "Mini Leave-in Ms Curls tipo 3 ABC 60 ml|20|30", "Mini Day After Ms Curls 60 ml|20|30"] } },
 
   { id: "styling", name: "Styling", need: ["Finalizar", "Masculino"], bg: "#86c3dc", ink: "#07415c",
     act: "Fixação forte", who: "Modelar e fixar o penteado",
@@ -274,9 +276,9 @@ const FOTOS = {
  "hydra": "0,1,2,3",
  "ultra": "0,1,2",
  "lumina": "0,1",
- "ms": "0,1,2,3,4,5,6",
+ "ms": "0,1,7,2,3,4,5,6,8,9,10,11,12,13",
  "styling": "0,1,2"
 };
-const CELULAS = {"tutano": 8, "queratina": 8, "leite": 9, "ginkgo": 9, "cacau": 9, "oleosas": 8, "ouro": 7, "argan": 8, "color": 5, "repair": 11, "blue": 11, "miss": 5, "capsitrat": 3, "oleos": 10, "detox": 3, "fusion": 4, "plastica": 4, "po": 10, "theraplex": 2, "sos": 5, "hombre": 7, "uniq": 4, "termo": 3, "trend": 3, "brilho": 3, "progressiva": 4, "hydra": 4, "ultra": 3, "lumina": 2, "ms": 7, "styling": 3};
+const CELULAS = {"tutano": 8, "queratina": 8, "leite": 9, "ginkgo": 9, "cacau": 9, "oleosas": 8, "ouro": 7, "argan": 8, "color": 5, "repair": 11, "blue": 11, "miss": 5, "capsitrat": 3, "oleos": 10, "detox": 3, "fusion": 4, "plastica": 4, "po": 10, "theraplex": 2, "sos": 5, "hombre": 7, "uniq": 4, "termo": 3, "trend": 3, "brilho": 3, "progressiva": 4, "hydra": 4, "ultra": 3, "lumina": 2, "ms": 14, "styling": 3};
 /* nome da linha que se repete em cada item e some na lista curta */
 const CORTA = {"tutano": "Tutano e Caviar", "queratina": "Queratina e Karitê", "leite": "Proteínas do Leite", "ginkgo": "Ginkgo Biloba Fortal", "cacau": "Cacau, Açaí e Mel", "oleosas": "Vegetal", "ouro": "Jojoba e Andiroba", "argan": "Óleo de Argan", "color": "Color Revive", "repair": "Total Repair", "miss": "Miss Curls", "detox": "Detox", "fusion": "Fusion CMC", "plastica": "Plástica Capilar", "hombre": "Notario Afrodis", "uniq": "Uniq Pro 12", "hydra": "Hydra Care", "ultra": "Ultra Hydratation", "ms": "Ms Curls"};
