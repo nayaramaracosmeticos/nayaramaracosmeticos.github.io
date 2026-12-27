@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-u0OhMlZ6kxlSW6c380UY7j5WMRD2/xiIMkoaAehF4uQ=' 'sha256-FaUPtyeuPvPT7EOa8xOsP8ncukbkb3b3u84j1T8B5VQ='; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin">
 <title>Nayara Mara Cosméticos</title>
 <meta name="description" content="Mirra e Maison Visage para o salão e para cuidar do cabelo em casa. Veja o cabelo mudar em 3D e faça seu pedido pelo WhatsApp.">
 <meta property="og:title" content="Nayara Mara Cosméticos">
@@ -235,8 +237,18 @@ button{cursor:pointer}
 .escuro .sem3d{background:var(--cartao)}
 .escuro #tabela input::placeholder{color:#d3b5a9}
 .escuro #fotos{background:#150906}.escuro #contato{background:#120705}
+#contato .direitos{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin-top:26px;padding-top:14px;border-top:1px solid #ffffff33;font-size:14px;line-height:1.45}
+#contato .direitos p{margin:0;font-size:inherit;max-width:none}
+#contato .direitos button{border:0;background:none;color:inherit;font-size:inherit;padding:0;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+#priv{border:0;border-radius:32px;padding:28px 24px 24px;width:min(560px,calc(100vw - 28px));max-height:90svh;overflow:auto;background:var(--cartao);color:var(--dark)}
+#priv[open]{animation:sobe .4s both}
+#priv::backdrop{background:#2a110cb8}
+#priv h3{font-size:28px;margin:0 56px 12px 0}
+#priv h4{font-size:17px;font-weight:600;margin:18px 0 4px}
+#priv p{font-size:16px;line-height:1.5}
+#priv .x{position:absolute;right:12px;top:12px;width:46px;height:46px;border:0;border-radius:50%;background:var(--dark);color:var(--claro);font-size:22px}
 </style>
-<script>try{if(JSON.parse(localStorage.getItem("nm-escuro")))document.documentElement.classList.add("escuro")}catch{}</script>
+<script>if(top!==self){document.documentElement.hidden=true;try{top.location=location.href}catch{}}try{if(JSON.parse(localStorage.getItem("nm-escuro")))document.documentElement.classList.add("escuro")}catch{}</script>
 </head>
 <body>
 <div id="aviso" role="status" hidden></div>
@@ -299,7 +311,7 @@ button{cursor:pointer}
 
 <section id="equipe">
   <h2>Nossa equipe</h2>
-  <ul><li><img src="img/nayara.webp?v=15" alt="Foto de Nayara Mara" width="480" height="480" loading="lazy"><b>Nayara Mara</b></li><li><img src="img/priscila-alcantara.webp?v=15" alt="Foto de Priscila Raquel" width="480" height="480" loading="lazy"><b>Priscila Raquel</b></li><li><img src="img/ana-paula.webp?v=15" alt="Foto de Ana Paula" width="480" height="480" loading="lazy"><b>Ana Paula</b></li><li><img src="img/cleusa.webp?v=15" alt="Foto de Cleusa Paula" width="480" height="480" loading="lazy"><b>Cleusa Paula</b></li></ul>
+  <ul><li><img src="img/nayara.webp?v=16" alt="Foto de Nayara Mara" width="480" height="480" loading="lazy"><b>Nayara Mara</b></li><li><img src="img/priscila-alcantara.webp?v=16" alt="Foto de Priscila Raquel" width="480" height="480" loading="lazy"><b>Priscila Raquel</b></li><li><img src="img/ana-paula.webp?v=16" alt="Foto de Ana Paula" width="480" height="480" loading="lazy"><b>Ana Paula</b></li><li><img src="img/cleusa.webp?v=16" alt="Foto de Cleusa Paula" width="480" height="480" loading="lazy"><b>Cleusa Paula</b></li></ul>
 </section>
 
 <section id="contato">
@@ -307,10 +319,10 @@ button{cursor:pointer}
     <h2>Fale com a Nayara e equipe</h2>
     <p>Escolha com quem falar no WhatsApp para tirar dúvidas, pedir indicação para o seu cabelo ou mandar o pedido.</p>
     <div class="bts">
-      <a class="btn" href="https://wa.me/5531998288611" target="_blank" rel="noopener"><img src="img/nayara.webp?v=15" alt="">Nayara Mara (31) 99828-8611</a>
-      <a class="btn" href="https://wa.me/5531988938207" target="_blank" rel="noopener"><img src="img/priscila-alcantara.webp?v=15" alt="">Priscila Raquel (31) 98893-8207</a>
-      <a class="btn" href="https://wa.me/5531999581796" target="_blank" rel="noopener"><img src="img/cleusa.webp?v=15" alt="">Cleusa Paula (31) 99958-1796</a>
-      <a class="btn" href="https://wa.me/5531993000762" target="_blank" rel="noopener"><img src="img/ana-paula.webp?v=15" alt="">Ana Paula (31) 99300-0762</a>
+      <a class="btn" href="https://wa.me/5531998288611" target="_blank" rel="noopener"><img src="img/nayara.webp?v=16" alt="">Nayara Mara (31) 99828-8611</a>
+      <a class="btn" href="https://wa.me/5531988938207" target="_blank" rel="noopener"><img src="img/priscila-alcantara.webp?v=16" alt="">Priscila Raquel (31) 98893-8207</a>
+      <a class="btn" href="https://wa.me/5531999581796" target="_blank" rel="noopener"><img src="img/cleusa.webp?v=16" alt="">Cleusa Paula (31) 99958-1796</a>
+      <a class="btn" href="https://wa.me/5531993000762" target="_blank" rel="noopener"><img src="img/ana-paula.webp?v=16" alt="">Ana Paula (31) 99300-0762</a>
     </div>
     <h3>Instagram</h3>
     <div class="bts">
@@ -320,6 +332,7 @@ button{cursor:pointer}
       <a class="btn line" href="https://www.instagram.com/ana.haircosmetics" target="_blank" rel="noopener" aria-label="Instagram de Ana Paula">@ana.haircosmetics</a>
     </div>
     <small>Preços sugeridos, sujeitos a confirmação. A mecha 3D é uma simulação ilustrativa: o resultado varia de cabelo para cabelo.</small>
+    <footer class="direitos"><p>© 2026 Nayara Mara Cosméticos. Todos os direitos reservados. | Desenvolvido por Ponto Clique</p><button id="abrepriv">Privacidade e segurança</button></footer>
   </div>
 </section>
 
@@ -329,11 +342,18 @@ button{cursor:pointer}
 </aside>
 
 <dialog id="quem" aria-labelledby="quemt"><button class="x" data-fecha="1" aria-label="Fechar">×</button><h3 id="quemt">Com quem você quer falar?</h3><p>Seu pedido já vai escrito na mensagem.</p><div id="vendedoras"></div></dialog>
+<dialog id="priv" aria-labelledby="privt"><button class="x" data-fecha="1" aria-label="Fechar">×</button><h3 id="privt">Privacidade e segurança</h3>
+<h4>Seus dados</h4><p>Este site não tem cadastro, não usa cookies e não rastreia você. O pedido que você monta e a cor do fundo ficam guardados só no seu aparelho. Para apagar, limpe os dados do site no navegador.</p>
+<h4>Pedido pelo WhatsApp</h4><p>Seu pedido só chega até nós quando você envia a mensagem. A partir daí, a vendedora vê seu nome e número, e a conversa segue as regras do WhatsApp.</p>
+<h4>Hospedagem</h4><p>O site fica no GitHub Pages, que pode registrar dados técnicos de acesso, como o endereço IP, por segurança.</p>
+<h4>Cuidado com golpes</h4><p>Este site não pede senha, documento nem dados de cartão. Fale só com os números que aparecem na parte Contato.</p>
+<h4>Direitos</h4><p>Não copie os textos, as fotos e o visual deste site sem autorização. As marcas Mirra e Maison Visage pertencem aos seus donos.</p>
+<h4>Dúvidas sobre seus dados</h4><p>Pela Lei Geral de Proteção de Dados (LGPD), você pode pedir para ver, corrigir ou apagar o que enviou. Fale com a Nayara: (31) 99828-8611.</p></dialog>
 <dialog id="zoom" aria-label="Detalhes do produto"></dialog>
 
-<script src="dados.js?v=15"></script>
-<script src="maison.js?v=15"></script>
-<script src="cabelo.js?v=15"></script>
+<script src="dados.js?v=16"></script>
+<script src="maison.js?v=16"></script>
+<script src="cabelo.js?v=16"></script>
 <script>
 {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -363,7 +383,7 @@ for (const k in pedido) if (!ITEMS[k]) delete pedido[k];
 const preco = i => `<b><small>salão</small>${brl(i.salao)}<small>${i.cliente ? `cliente final <span>${brl(i.cliente)}</span>` : "uso <span>profissional</span>"}</small></b>`;
 const foto = (i, tag = "span", attr = "") => {
   const n = CELULAS[i.linha.id], vazia = i.cel[0] === "-", num = vazia && i.cel.slice(1);
-  return `<${tag} class="foto${vazia && !num ? " vazia" : ""}" ${attr} ${vazia ? "" : `style="background-image:url(frascos/${i.linha.id}.webp?v=15);background-size:${n * 100}% 100%;background-position:${n > 1 ? i.cel / (n - 1) * 100 : 0}% 0"`}>${num || (vazia ? "sem foto" : "")}</${tag}>`;
+  return `<${tag} class="foto${vazia && !num ? " vazia" : ""}" ${attr} ${vazia ? "" : `style="background-image:url(frascos/${i.linha.id}.webp?v=16);background-size:${n * 100}% 100%;background-position:${n > 1 ? i.cel / (n - 1) * 100 : 0}% 0"`}>${num || (vazia ? "sem foto" : "")}</${tag}>`;
 };
 const rows = l => Object.entries(l.items).map(([g, a]) => `<div class="grp">${g}</div>` + a.map(i =>
   `<div class="row" data-n="${i.nome.toLowerCase()}" data-k="${i.key}">${foto(i, "button", `data-zoom="${i.key}" aria-label="Ver ${i.nome} de perto"`)}<div><span class="tipo">${i.curto}</span>${i.tam ? `<span class="tam">${i.tam.replace(" ", "\u00a0")}</span>` : ""}${i.uso ? `<span class="uso">${i.uso}</span>` : ""}${i.nota ? `<small>foto: ${i.nota}</small>` : ""}</div>${preco(i)}<button data-add="${i.key}" class="mais${pedido[i.key] ? " on" : ""}" aria-label="Adicionar ${i.nome} ao pedido">${pedido[i.key] || "+"}</button></div>`).join("")).join("");
@@ -377,7 +397,7 @@ $("#zoom").addEventListener("click", e => { if (e.target.id === "zoom") e.target
 /* tabela e pedido */
 function tabela() {
   const open = new Set($$("#lista details[open]").map(d => d.dataset.id));
-  $("#lista").innerHTML = LINES.map((l, i) => `${l.marca !== LINES[i - 1]?.marca ? `<h3 data-m="${l.marca}">${l.marca}</h3>` : ""}<details data-m="${l.marca}" data-id="${l.id}" ${open.has(l.id) ? "open" : ""}><summary><img src="img/${l.id}.webp?v=15" alt="" loading="lazy">${l.name}</summary><div class="corpo">${rows(l)}</div></details>`).join("");
+  $("#lista").innerHTML = LINES.map((l, i) => `${l.marca !== LINES[i - 1]?.marca ? `<h3 data-m="${l.marca}">${l.marca}</h3>` : ""}<details data-m="${l.marca}" data-id="${l.id}" ${open.has(l.id) ? "open" : ""}><summary><img src="img/${l.id}.webp?v=16" alt="" loading="lazy">${l.name}</summary><div class="corpo">${rows(l)}</div></details>`).join("");
   if (cur) $("#precos").innerHTML = rows(cur);
   buscar();
 }
@@ -395,7 +415,9 @@ function buscar() {
   buscando = q.length > 0; $("#nada").hidden = n > 0;
 }
 $("#busca").addEventListener("input", buscar);
-const VENDEDORAS = [["Nayara Mara", "5531998288611", "(31) 99828-8611", "img/nayara.webp?v=15"], ["Priscila Raquel", "5531988938207", "(31) 98893-8207", "img/priscila-alcantara.webp?v=15"], ["Cleusa Paula", "5531999581796", "(31) 99958-1796", "img/cleusa.webp?v=15"], ["Ana Paula", "5531993000762", "(31) 99300-0762", "img/ana-paula.webp?v=15"]];
+const VENDEDORAS = [["Nayara Mara", "5531998288611", "(31) 99828-8611", "img/nayara.webp?v=16"], ["Priscila Raquel", "5531988938207", "(31) 98893-8207", "img/priscila-alcantara.webp?v=16"], ["Cleusa Paula", "5531999581796", "(31) 99958-1796", "img/cleusa.webp?v=16"], ["Ana Paula", "5531993000762", "(31) 99300-0762", "img/ana-paula.webp?v=16"]];
+$("#abrepriv").onclick = () => { $("#priv").showModal(); $("#priv").scrollTop = 0; };
+$("#priv").addEventListener("click", e => { if (e.target.id === "priv") e.target.close(); });
 $("#enviar").onclick = () => $("#quem").showModal();
 $("#quem").addEventListener("click", e => { if (e.target.id === "quem" || e.target.closest("a")) $("#quem").close(); });
 function bolsa() {
@@ -435,13 +457,13 @@ function pick(l, first) {
   $$("#vitrine button").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === l.id));
   $("#info").innerHTML = `<div><span class="selo">${l.marca}</span>${l.nova ? '<span class="nova">Lançamento</span>' : ""}<h3>${l.name}</h3></div><p class="act">${l.act}</p><p>${l.does}</p><p><span class="who">${l.who}</span></p>`;
   $("#de").textContent = l.from; $("#para").textContent = l.to; $("#precos").innerHTML = rows(l); $(".price").scrollTop = 0;
-  const p = $("#prod"); p.firstElementChild.src = `img/${l.id}.webp?v=15`; p.firstElementChild.alt = "Produtos da linha " + l.name;
+  const p = $("#prod"); p.firstElementChild.src = `img/${l.id}.webp?v=16`; p.firstElementChild.alt = "Produtos da linha " + l.name;
   p.classList.remove("in"); void p.offsetWidth; p.classList.add("in");
   if (!first) play(true);
 }
 const shelf = $("#vitrine"); let need = "Todos", marca = "", hov;
 const daMarca = l => !marca || l.marca === marca, ok = l => daMarca(l) && (need === "Todos" || l.need.includes(need));
-shelf.innerHTML = LINES.map(l => `<button data-id="${l.id}" aria-pressed="false"><img src="img/${l.id}.webp?v=15" alt="" loading="lazy"><span>${l.name}</span></button>`).join("");
+shelf.innerHTML = LINES.map(l => `<button data-id="${l.id}" aria-pressed="false"><img src="img/${l.id}.webp?v=16" alt="" loading="lazy"><span>${l.name}</span></button>`).join("");
 function filtrar() {
   const tem = NEEDS.filter(n => n === "Todos" || LINES.some(l => daMarca(l) && l.need.includes(n))); if (!tem.includes(need)) need = "Todos";
   $("#filtros").innerHTML = tem.map(n => `<button aria-pressed="${n === need}">${n}</button>`).join("");

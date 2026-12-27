@@ -1,7 +1,13 @@
 """Rode depois de qualquer mudança no site: python3 gera-offline.py
 Refaz o sw.js com a lista de arquivos guardados no aparelho. Só o que mudou é baixado de novo."""
-import hashlib, json, os, re
+import base64, hashlib, json, os, re
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
+# proteção: o navegador só roda os códigos deste site. Cada <script> escrito na página entra pelo hash, refeito aqui.
+s = open("index.html", encoding="utf-8").read()
+hs = " ".join("'sha256-" + base64.b64encode(hashlib.sha256(x.encode()).digest()).decode() + "'" for x in re.findall(r"<script>(.*?)</script>", s, re.S))
+csp = f"default-src 'none'; script-src 'self' {hs}; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"
+s, n = re.subn(r'(http-equiv="Content-Security-Policy" content=")[^"]*', lambda m: m[1] + csp, s); assert n == 1
+open("index.html", "w", encoding="utf-8").write(s)
 FORA = {"img/logo-claro.webp", "img/final.webp"}
 arq = ["index.html", "dados.js", "maison.js", "cabelo.js", "site.webmanifest", "icone-180.png", "icone-192.png", "icone-512.png"]
 for d in ("fontes", "frascos", "img"):
